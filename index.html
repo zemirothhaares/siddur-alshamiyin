@@ -232,6 +232,18 @@
             box-shadow: 0 4px 16px rgba(42, 32, 27, 0.12);
         }
 
+        .alt-tabs.sticky-btn,
+        .sticky-btn {
+            position: sticky;
+            top: 64px; /* התאם לגובה המדויק של .sticky-toolbar */
+            z-index: 20;
+            background: rgba(246, 239, 224, 0.96);
+            backdrop-filter: blur(6px);
+            padding: 0.35rem 0.5rem;
+            border-radius: 0.5rem;
+            border-bottom: 1px solid rgba(140, 109, 31, 0.3);
+        }
+
         .nav-pill {
             white-space: nowrap;
             padding: 0.3rem 0.75rem;
@@ -351,7 +363,7 @@
       <h2 id="sec-shir" class="section-title">תפילת השיר</h2>
       <div class="rubric"> תפילת השיר היא רשות ושבח בעת קימת הבוקר לפני עלות השחר. חלק מהסידורים מתחילים בתפילת השחר או מוסיפים את תפילת השיר הארוכה או הקצרה לפני המזמורים - ״לדוד ברוך יי צורי״. בהרבה מהם מובאת תפילת השיר הקצרה כאן לפני תפילת השחר/ </div>
 <div class="alt-box collapsible">
-  <div class="alt-tabs">
+      <div class="alt-tabs sticky-btn">
     <button type="button" class="alt-tab" aria-expanded="false" aria-controls="tfilat-hashir" onclick="switchAlt(this, 'tfilat-hashir')">תפילת השיר הקצרה</button>
   </div>
   <div id="tfilat-hashir" class="alt-panel" hidden>
@@ -526,7 +538,7 @@
         <p class="prayer-p">וַֽיהוָ֤ה אֱלֹהִים֙ אֱמֶ֔ת הֽוּא־אֱלֹהִ֥ים חַיִּ֖ים וּמֶ֣לֶךְ עוֹלָ֑ם:</p>
       </div>
 <div class="alt-box collapsible">
-  <div class="alt-tabs">
+      <div class="alt-tabs sticky-btn">
     <button type="button" class="alt-tab" aria-expanded="false" aria-controls="tfilat-hashir-haarukah" onclick="switchAlt(this, 'tfilat-hashir-haarukah')">תפילת השיר הארוכה</button>
   </div>
   <div id="tfilat-hashir-haarukah" class="alt-panel" hidden>
