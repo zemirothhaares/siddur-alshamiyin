@@ -1132,6 +1132,23 @@
         });
     }
 
+    function scrollToGroupTop(group, btn) {
+        const toolbar = document.querySelector('.sticky-toolbar');
+        const toolbarHeight = toolbar ? toolbar.getBoundingClientRect().height : 0;
+        const target = group.querySelector('.sticky-btn') || btn || group;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY;
+
+        // גוללים חזרה רק אם המשתמש גלל אל תוך הקבוצה שכעת נסגרת
+        const desiredY = Math.max(0, targetTop - toolbarHeight - 12);
+        if (window.scrollY > desiredY + 8) {
+            const html = document.documentElement;
+            const prevBehavior = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            window.scrollTo({ top: desiredY, behavior: 'auto' });
+            html.style.scrollBehavior = prevBehavior;
+        }
+    }
+
     window.switchAlt = function (btn, targetId) {
         const group = btn.closest('.alt-box, .variant-group');
         if (!group) return;
@@ -1146,7 +1163,6 @@
         const isAlreadyActive =
             btn.classList.contains('active') && target.classList.contains('active');
 
-        // בקבוצות בחירה חובה (נוסח א' / נוסח ב') לא סוגרים את הפאנל הפעיל
         if (isAlreadyActive && !isCollapsible) {
             return;
         }
@@ -1161,8 +1177,8 @@
             panel.hidden = true;
         });
 
-        // אם הקבוצה מתקפלת ולחצנו שוב על הכפתור הפעיל — משאירים סגור
         if (isAlreadyActive && isCollapsible) {
+            scrollToGroupTop(group, btn);
             return;
         }
 
