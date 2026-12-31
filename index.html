@@ -226,6 +226,9 @@
         }
 
         .sticky-toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
             background: rgba(246, 239, 224, 0.96);
             backdrop-filter: blur(8px);
             border-bottom: 2px solid var(--antique-gold);
@@ -235,7 +238,7 @@
         .alt-tabs.sticky-btn,
         .sticky-btn {
             position: sticky;
-            top: 64px; /* התאם לגובה המדויק של .sticky-toolbar */
+            top: 125px;
             z-index: 20;
             background: rgba(246, 239, 224, 0.96);
             backdrop-filter: blur(6px);
@@ -244,6 +247,12 @@
             border-bottom: 1px solid rgba(140, 109, 31, 0.3);
         }
 
+        @media (max-width: 768px) {
+            .alt-tabs.sticky-btn,
+            .sticky-btn {
+                top: 165px;
+            }
+        }
         .nav-pill {
             white-space: nowrap;
             padding: 0.3rem 0.75rem;
